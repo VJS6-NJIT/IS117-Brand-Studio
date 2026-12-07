@@ -1,6 +1,6 @@
 # COMMON THREAD Preview Research
 
-These are paired explorations, not a final selection. Both use the same approved copy, white T-shirt asset, $28 fictional demo price, S/M/L/XL sizes, lifestyle photo, and `public/shop.js` interaction. Historical works are cited as references; their images and compositions are not reproduced.
+These are paired explorations created before the final selection. Both use the same approved copy, white T-shirt asset, $28 fictional demo price, S/M/L/XL sizes, lifestyle photo, and `public/shop.js` interaction. Historical works are cited as references; their images and compositions are not reproduced.
 
 ## Shared lifestyle image
 
@@ -52,7 +52,7 @@ The initial shared Sage focus outline measured approximately 2.02:1 against the 
 
 Inspect both renders at matching desktop and narrow/mobile widths. Confirm identical copy, product image, lifestyle image, price, sizes, and interaction; check that intended fonts/images load and the controls are readable, keyboard-operable, and free of horizontal overflow.
 
-- Direction to keep or adjust: Not chosen yet.
-- Visible detail that supports the choice: Not chosen yet.
-- Reason connected to The Everyday Individual: Not chosen yet.
-- Requested adjustment before selection: Not chosen yet.
+- Direction to keep or adjust: Modernist.
+- Visible detail that supports the choice: clear hierarchy, restrained color and functional organization.
+- Reason connected to The Everyday Individual: “It better communicates comfort, simplicity, and belonging.” (Recorded in SPEC.md.)
+- Requested adjustment before selection: none for the selected Modernist preview.

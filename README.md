@@ -18,6 +18,14 @@ This repository contains the completed implementation of the COMMON THREAD `BRAN
 
 **A short record, visible to you:** your AI coach updates [LEARNING.md](LEARNING.md) with brief task-related explanations, observations and help received. It is AI-drafted, not a full transcript, and may be public with your repository. Review it and correct or remove excerpts before they are committed or pushed. Your instructor uses it alongside the project with this [simple three-part rubric](docs/assessment.md); the AI does not assign your grade.
 
+## Research checkpoint — December 7, 2026
+
+- [Competitive research](docs/explorations/common-thread-competitive-research.md)
+- [Design research](docs/explorations/common-thread-design-research.md)
+- [AI-assisted simulated review issue #4](https://github.com/VJS6-NJIT/IS117-Brand-Studio/issues/4)
+
+The research retains the Everyday Individual as the primary audience. Actual classmate review and independent verification remain pending. Published research and storefront URLs are not confirmed.
+
 ## Start here
 
 1. Open [this template on GitHub](https://github.com/kaw393939/is117-brand-studio), select **Use this template → Create a new repository**, and create a **public** repository in your own account. Wait until the new repository shows its README before cloning. A template copy does not copy the instructor's issues.
