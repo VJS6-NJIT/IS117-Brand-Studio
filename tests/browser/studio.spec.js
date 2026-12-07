@@ -221,7 +221,7 @@ test("storefront keyboard navigation shows focus and reaches the size selector",
       .evaluate((element) => getComputedStyle(element).outlineStyle),
   ).toBe("solid");
 
-  for (let tab = 0; tab < 5; tab += 1) {
+  for (let tab = 0; tab < 6; tab += 1) {
     await page.keyboard.press("Tab");
   }
   await expect(page.locator(".brand-cta")).toBeFocused();
