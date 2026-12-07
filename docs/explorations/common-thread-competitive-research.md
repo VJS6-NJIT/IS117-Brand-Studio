@@ -2,7 +2,7 @@
 
 **Project:** BRAND-001  
 **Research date:** November 9, 2026  
-**Status:** Working draft — research and audience validation in progress
+**Status:** Research updated December 7, 2026 — independent classmate review and audience validation pending
 
 ## 1. Research Purpose
 
@@ -166,11 +166,11 @@ The homepage content and navigation were examined, but detailed visual judgments
 
 After reviewing the three official clothing websites, I recorded these preferences:
 
-| Question | My observation |
-|---|---|
-| Clearest shopping experience | UNIQLO |
-| Strongest visual identity | UNIQLO |
-| Preferred photography | UNIQLO |
+| Question                     | My observation |
+| ---------------------------- | -------------- |
+| Clearest shopping experience | UNIQLO         |
+| Strongest visual identity    | UNIQLO         |
+| Preferred photography        | UNIQLO         |
 
 **Interpretation:**
 
@@ -188,13 +188,13 @@ UNIQLO was the strongest overall visual reference in my comparison. Its shopping
 
 ## 4. Competitive Comparison
 
-| Research area | UNIQLO | Everlane | Cotton On |
-|---|---|---|---|
-| Main emphasis | Functionality | Materials and quality | Everyday accessibility |
-| Product communication | AIRism functionality and fabric details | Material composition and product storytelling | Straightforward fit and fabric descriptions |
-| Fit information | Relaxed fit and size options | Relaxed, slightly cropped fit and measurement guidance | Loose fit and garment measurements |
-| Persuasion | Comfort and functionality | Transparency and trust | Convenience and accessible product presentation |
-| Opportunity | Explain product benefits | Communicate honestly | Simplify shopping |
+| Research area         | UNIQLO                                  | Everlane                                               | Cotton On                                       |
+| --------------------- | --------------------------------------- | ------------------------------------------------------ | ----------------------------------------------- |
+| Main emphasis         | Functionality                           | Materials and quality                                  | Everyday accessibility                          |
+| Product communication | AIRism functionality and fabric details | Material composition and product storytelling          | Straightforward fit and fabric descriptions     |
+| Fit information       | Relaxed fit and size options            | Relaxed, slightly cropped fit and measurement guidance | Loose fit and garment measurements              |
+| Persuasion            | Comfort and functionality               | Transparency and trust                                 | Convenience and accessible product presentation |
+| Opportunity           | Explain product benefits                | Communicate honestly                                   | Simplify shopping                               |
 
 **Important research limitation:** The three examples use different product lines and audience presentations. Their features should not be treated as a controlled comparison of equivalent products.
 
@@ -306,13 +306,13 @@ The Modernist direction supports simplicity and clarity. Lifestyle photography a
 
 COMMON THREAD will use Unity and Liking as its primary persuasion principles.
 
-| Principle | Application |
-|---|---|
-| Unity | Communicate belonging without suggesting everyone must share one identity. |
-| Liking | Use relatable photography and approachable language. |
-| Transparency | Provide accurate fabric, sizing, and pricing information. |
-| Credibility | Avoid unsupported quality, durability, or sustainability claims. |
-| Customer confidence | Provide clear product details and return information. |
+| Principle           | Application                                                                |
+| ------------------- | -------------------------------------------------------------------------- |
+| Unity               | Communicate belonging without suggesting everyone must share one identity. |
+| Liking              | Use relatable photography and approachable language.                       |
+| Transparency        | Provide accurate fabric, sizing, and pricing information.                  |
+| Credibility         | Avoid unsupported quality, durability, or sustainability claims.           |
+| Customer confidence | Provide clear product details and return information.                      |
 
 The website should help customers make informed decisions rather than pressure them into purchasing.
 
@@ -320,16 +320,16 @@ The website should help customers make informed decisions rather than pressure t
 
 The following are proposed requirements derived from the competitive research and existing brand decisions.
 
-| Website component | Proposed specification |
-|---|---|
-| Homepage | Clearly communicate everyday comfort and versatility. |
-| Hero section | Use inclusive lifestyle photography and approved brand messaging. |
-| Product page | Display accurate fabric composition and care instructions. |
-| Size selection | Provide understandable sizing and measurement information. |
-| Product photography | Show the actual product clearly. |
-| Brand story | Communicate individuality, inclusion, and belonging. |
-| Shopping experience | Use straightforward navigation and checkout. |
-| Mobile layout | Maintain readable product information and accessible controls. |
+| Website component   | Proposed specification                                            |
+| ------------------- | ----------------------------------------------------------------- |
+| Homepage            | Clearly communicate everyday comfort and versatility.             |
+| Hero section        | Use inclusive lifestyle photography and approved brand messaging. |
+| Product page        | Display accurate fabric composition and care instructions.        |
+| Size selection      | Provide understandable sizing and measurement information.        |
+| Product photography | Show the actual product clearly.                                  |
+| Brand story         | Communicate individuality, inclusion, and belonging.              |
+| Shopping experience | Use straightforward navigation and checkout.                      |
+| Mobile layout       | Maintain readable product information and accessible controls.    |
 
 These specifications are planning decisions and do not imply that implementation or verification is complete.
 
@@ -389,3 +389,32 @@ This document is a working research record, not a final brand approval or comple
 Further source inspection, audience validation, and peer review are required before finalizing the decisions.
 
 **Next milestone:** Validate the audience and positioning through classmate feedback, document the resulting decisions, and update the website specifications accordingly.
+
+## 15. December 7 research review
+
+[Issue #4](https://github.com/VJS6-NJIT/IS117-Brand-Studio/issues/4) records AI-assisted simulated feedback, not classmate feedback.
+
+| Finding             | Decision and evidence                                                                                                                                                                                                                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Source verification | Implement: the learner confirmed all three original product links opened on December 7. November 9 observations are retained; individual product claims were not reverified on December 7.                                                                                                       |
+| Audience selection  | Implement: retain the Everyday Individual as primary. The learner explained that a broader audience and fewer unnecessary identifiers make the brand more inclusive.                                                                                                                             |
+| Research to design  | Implement: the learner's November 9 preference for UNIQLO's shopping experience supports retaining clear product hierarchy, visible size choices and a straightforward action. This reinforces the existing Modernist decision rather than claiming the later research caused the earlier build. |
+| Ethical persuasion  | Implement: Unity is expressed through “Different lives. One common thread.” Liking uses approachable language and credited lifestyle imagery, not fabricated endorsements.                                                                                                                       |
+| Testing             | Investigate: use the planned checks below to evaluate the audience hypothesis.                                                                                                                                                                                                                   |
+
+### Audience decision
+
+The Everyday Individual remains the primary audience, with everyday comfort and versatility as the practical positioning and personal identity and belonging as the supporting message. The learner's reason is that avoiding unnecessary labels can welcome more people. Broader appeal is an assumption, not a measured result.
+
+### Planned independent checks
+
+- Ask a classmate to open the UNIQLO source, identify one product-information detail, and explain how it relates to COMMON THREAD's clear product presentation.
+- Ask the reviewer to explain the intended audience in their own words without prompting; check whether everyday versatility and inclusion are both understood.
+- Ask the reviewer to locate the shirt, select M and add it to the demo bag without assistance; success means the correct size and count appear.
+- Ask the reviewer to try adding without a size after a reload; success means helpful feedback and no added item.
+
+These are planned checks, not new test results. Prior BRAND-001 automated results remain separate. Product material, fit measurements and care claims require supporting evidence before publication.
+
+### Review status
+
+Actual classmate feedback, outgoing issues on classmates' projects, independent teach-back and reviewer retry remain outstanding. Request classmate review and contact Professor Williams if waiting for a reviewer. Keep issue #4 open until the relevant changes and review are verified. Published research and storefront URLs are not yet confirmed.

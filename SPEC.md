@@ -365,7 +365,6 @@ Publishing remains a separate choice; no deployment URL is recorded.
 
 No follow-up is selected. After keeping `BRAND-001`, choose one next cycle: perhaps a brand story, a supported fit guide, or richer demo-bag behavior. Agree its scope and add one new spec ID at that time.
 
-
 ---
 
 # Review 2 — T-shirt Plan (November 16, 2026)
@@ -391,13 +390,13 @@ The primary customer need remains a comfortable, versatile white T-shirt for eve
 
 The Modernist and Postmodernist previews were created using the same product, content, imagery, price, sizes, and interactive behavior. This kept the visual treatment as the main comparison variable.
 
-| Consideration | Modernist | Postmodernist |
-| --- | --- | --- |
+| Consideration       | Modernist                                                  | Postmodernist                                                       |
+| ------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------- |
 | Visual organization | Clear hierarchy, measured spacing, functional organization | Asymmetric balance, offset color planes, repeated geometric details |
-| Typography | DM Sans hierarchy with restrained Lora accent | More expressive use of DM Sans and Lora |
-| Intended effect | Approachable, dependable, and easy to understand | Individuality and creativity |
-| Consideration/risk | Could feel too neutral and understate personal expression | Could feel busy or less universally approachable |
-| Decision | **Selected** | Retained as comparison evidence |
+| Typography          | DM Sans hierarchy with restrained Lora accent              | More expressive use of DM Sans and Lora                             |
+| Intended effect     | Approachable, dependable, and easy to understand           | Individuality and creativity                                        |
+| Consideration/risk  | Could feel too neutral and understate personal expression  | Could feel busy or less universally approachable                    |
+| Decision            | **Selected**                                               | Retained as comparison evidence                                     |
 
 **Decision:** Keep the Modernist direction. The learner's stated reason was: “It better communicates comfort, simplicity, and belonging.” Its clear hierarchy, restrained palette, functional organization, and straightforward typography better support the intended everyday and inclusive identity. The Postmodernist alternative remains available in the repository as comparison evidence; it was not selected as the primary storefront direction.
 
@@ -516,3 +515,12 @@ Review 2 defines five customer stories and observable checks for understanding t
 ## AI assistance disclosure
 
 ChatGPT assisted with organizing this plan, drafting user stories and observable checks, and identifying the planned SQLite and simulated-checkout work. The learner is responsible for reviewing the content, making project decisions, implementing the features, and verifying the results.
+
+## December 7 research checkpoint
+
+- [Competitive research and review decisions](docs/explorations/common-thread-competitive-research.md)
+- [Design research](docs/explorations/common-thread-design-research.md)
+- [AI-assisted simulated review issue #4](https://github.com/VJS6-NJIT/IS117-Brand-Studio/issues/4)
+- Primary audience retained: The Everyday Individual. Learner rationale: broader inclusion through fewer unnecessary identifiers; wider appeal remains unvalidated.
+- Original competitor links confirmed accessible by learner December 7; original November 9 observations preserved. Detailed claims not rechecked on December 7.
+- Planned independent usability checks are in the research record. Actual classmate review, outgoing peer issues, reviewer retry and published site verification remain pending. No new storefront or checkout implementation is claimed.
