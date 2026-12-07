@@ -1889,3 +1889,42 @@ body.storefront .site-footer a {
     gap: 0.25rem;
   }
 }
+
+/* Published research record */
+body.research-page .main-nav {
+  flex-wrap: wrap;
+}
+
+.research-content {
+  overflow-wrap: anywhere;
+}
+
+.research-content > * + * {
+  margin-top: 1rem;
+}
+
+.research-content .research-subheading {
+  margin-top: 2rem;
+}
+
+.research-table {
+  overflow-x: auto;
+}
+
+.research-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.research-table th,
+.research-table td {
+  padding: 0.65rem;
+  border: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.research-table th {
+  background: var(--color-paper);
+}
