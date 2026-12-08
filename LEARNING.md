@@ -23,3 +23,18 @@ AI-drafted task evidence, not a transcript or grade. This file may be public: re
 - **SPEC, issue/PR, actual checks and artifacts:** [SPEC.md](SPEC.md), [live style guide](public/styleguide.html), [research notes](docs/explorations/common-thread-design-research.md), [BRAND-001 issue #1](https://github.com/VJS6-NJIT/IS117-Brand-Studio/issues/1); formatting, lint, 7 server tests, and 28 Playwright tests passed. The suite covers the shared style guide and automated accessibility checks. `git diff --check` passed with line-ending notices.
 
 **Next step:** The learner reviewed and approved this complete LEARNING.md record.
+
+## Build A/B — December 7, 2026
+
+- **Feature:** Build A/B — [Issue #7](https://github.com/VJS6-NJIT/IS117-Brand-Studio/issues/7).
+- **Context:** Learner decisions, local browser screenshots and test output in the Build A/B conversation.
+- **Review status:** Reviewed and approved by the learner on December 7, 2026.
+
+| Checkpoint       | Learner contribution                                                                                                                                  | Assistance or gap                                                                                             |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Storage choice   | “Let's implement Option 1 — localStorage.”                                                                                                            | AI explained options and supplied implementation guidance; independent technical explanation not recorded.    |
+| Launch choice    | “I choose Modernist because its clean and inclusive design appeals to a broader audience and makes shopping straightforward.”                         | Learner selected an AI-suggested rationale; broader audience appeal is not validated.                         |
+| Manual checks    | Learner confirmed refresh, five Modernist invalid-entry tests and eight Postmodernist checks passed; screenshots show totals and saved order history. | AI guided the checks; independent classmate observations remain pending.                                      |
+| Automated checks | Learner supplied terminal output showing 40 passing Playwright tests, including the three documentation page checks.                                  | AI drafted regression tests and formatting/lint/keyboard fixes; 7 server tests also passed in the full suite. |
+
+AI supplied code and documentation drafts, test guidance and troubleshooting. See [SPEC.md](SPEC.md), [Build A/B record](public/build-ab.html) and `tests/browser/studio.spec.js` for evidence. Next: publication and independent peer review. No peer feedback or grade is claimed.
