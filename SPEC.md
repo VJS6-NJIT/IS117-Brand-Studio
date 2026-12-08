@@ -6,14 +6,14 @@ This is the durable agreement between the learner and agent. Keep it concise and
 
 ## Current stage
 
-- Stage: Modernist COMMON THREAD storefront, learner-approved logo, and live style guide implemented; automated checks and learner-reported desktop, narrow-width, and keyboard reviews are complete. The learner reviewed and approved LEARNING.md; BRAND-001 PR #2 is merged into `main`.
-- Current feature: `BRAND-001` — first branded storefront and live style guide.
-- Status: Issue [#1](https://github.com/VJS6-NJIT/IS117-Brand-Studio/issues/1) is linked to the merged BRAND-001 pull request.
-- Next small decision: Decide whether to publish the site; deployment is a separate choice.
+- Stage: Build A/B implemented and locally verified; BRAND-001 remains merged into `main`.
+- Current feature: Build A/B — [Issue #7](https://github.com/VJS6-NJIT/IS117-Brand-Studio/issues/7), branch `feature/build-ab`.
+- Status: 47 automated tests passed; preferred launch direction Modernist.
+- Next step: finish documentation checks, review learning evidence, publish after merge, and obtain independent classmate feedback.
 
 ## Product boundary
 
-The product is the same white T-shirt throughout the comparison. The baseline offers a size selector and temporary demo bag. No real orders, payment, accounts, or persistence. Keep product facts stable between directions; do not add unsupported claims about materials, manufacturing, sustainability, fit, delivery, scarcity, reviews, or sales.
+The product is the same white T-shirt throughout the comparison. BRAND-001 offered a size selector and temporary demo bag. Build A/B adds simulated checkout and browser-local completed order persistence. No real orders, payment or accounts. Keep product facts stable between directions; do not add unsupported claims about materials, manufacturing, sustainability, fit, delivery, scarcity, reviews, or sales.
 
 BRAND-001 – Audience Hypotheses
 
@@ -524,3 +524,37 @@ ChatGPT assisted with organizing this plan, drafting user stories and observable
 - Primary audience retained: The Everyday Individual. Learner rationale: broader inclusion through fewer unnecessary identifiers; wider appeal remains unvalidated.
 - Original competitor links confirmed accessible by learner December 7; original November 9 observations preserved. Detailed claims not rechecked on December 7.
 - Planned independent usability checks are in the research record. Actual classmate review, outgoing peer issues, reviewer retry and published site verification remain pending. No new storefront or checkout implementation is claimed.
+
+## Build A/B — December 7, 2026
+
+This checkpoint supersedes the earlier SQLite implementation plan for Build A/B only. The learner selected localStorage to support same-browser persistence on static GitHub Pages. SQLite was not implemented; the earlier plan remains historical and this change does not establish compliance with any separate SQLite requirement.
+
+- Shared product: Everyday White Tee, fictional $28, sizes S/M/L/XL, same imagery and shopping logic in both versions.
+- Shared implementation: `public/shop.js`, `public/explorations/preview-base.css`, and both preview pages. Quantity range 1–10; temporary bag, calculated totals, simulated checkout, validation and browser-local completed order history.
+- No real payments or customer accounts. Order history is browser/origin specific and clearing site data removes it.
+- Preferred launch: Modernist. Learner stated: “I choose Modernist because its clean and inclusive design appeals to a broader audience and makes shopping straightforward.” Independent feedback is pending; broader appeal is a hypothesis.
+
+| Acceptance check                                           | Observed local result                    |
+| ---------------------------------------------------------- | ---------------------------------------- |
+| Shared offer and controls, size selection and bag behavior | Passed existing browser checks           |
+| Quantity and total                                         | Passed in both versions                  |
+| Invalid quantities and missing size                        | Passed in both versions                  |
+| Empty customer name                                        | Rejected in both versions                |
+| Simulated checkout and reload                              | Passed in both versions                  |
+| Shared order history                                       | Passed                                   |
+| Individual item removal from earlier plan                  | Not verified; empty-bag control verified |
+| Published website and independent review                   | Pending                                  |
+
+### Recorded demo orders
+
+- Modernist: `CT-16D2513A-D925-44D5-B454-36D660D4679E`, M × 2, $56.00.
+- Postmodernist: `CT-6724BBAA-48E3-432C-ADEC-88B03C99AAFC`, L × 3, $84.00.
+- Both appeared in shared browser order history. Reload persistence was confirmed locally.
+
+### Evidence and delivery
+
+`npm run check` passed formatting, lint, 7 server tests and 40 Playwright tests (28 original, 9 checkout and 3 documentation tests), for 47 total. The documentation page passed automated accessibility, narrow-screen layout and navigation checks.
+
+[Build A/B record](public/build-ab.html) · [Issue #7](https://github.com/VJS6-NJIT/IS117-Brand-Studio/issues/7) · `tests/browser/studio.spec.js`.
+
+PR, merge, live URL and live verification are pending. Request independent classmate testing of both versions without coaching; record hesitation, feedback and fix/investigate/later/decline decisions with reasons. Link changes and verification and request reviewer retry before closing resolved feedback. If waiting, record the actual request and contact Professor Williams. No independent feedback or request is claimed here.

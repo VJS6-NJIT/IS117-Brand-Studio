@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Build A/B | COMMON THREAD</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .build-record {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+        line-height: 1.7;
+      }
+      .build-record section {
+        margin-block: 2rem;
+        padding-block: 1.5rem;
+        border-top: 1px solid currentcolor;
+      }
+      .build-record table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .build-record th,
+      .build-record td {
+        padding: 0.75rem;
+        border: 1px solid currentcolor;
+        text-align: left;
+      }
+      .build-record pre {
+        padding: 1rem;
+        overflow-x: auto;
+        border: 1px solid currentcolor;
+      }
+      .build-record a {
+        text-decoration: underline;
+      }
+      .record-table {
+        overflow-x: auto;
+      }
+      .order-reference {
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="main-content" class="build-record">
+      <header>
+        <p>COMMON THREAD / IS117-005</p>
+        <h1>Build A/B — T-shirt Storefront</h1>
+        <p>Vincent Steiner | December 7, 2026</p>
+        <p>Different lives. One common thread.</p>
+        <nav aria-label="Project navigation">
+          <a href="index.html">Storefront</a> |
+          <a href="research.html">Research</a> |
+          <a href="styleguide.html">Style Guide</a> |
+          <a href="studio.html">Design Studio</a>
+        </nav>
+      </header>
+      <section>
+        <h2>1. Project overview</h2>
+        <p>
+          Compare two design approaches with the same shopping experience: the
+          Everyday White Tee, fictional price $28.00, sizes S, M, L and XL,
+          quantity selection, totals and simulated checkout.
+        </p>
+      </section>
+      <section>
+        <h2>2. Storefront versions</h2>
+        <h3>Version A — Modernist</h3>
+        <p>
+          A clean, organized layout emphasizing simplicity and straightforward
+          shopping.
+        </p>
+        <p>
+          <a href="explorations/modernist.html"
+            >Open the Modernist storefront</a
+          >
+        </p>
+        <h3>Version B — Postmodernist</h3>
+        <p>
+          An expressive layout with layered elements and contrasting surfaces.
+        </p>
+        <p>
+          <a href="explorations/postmodernist.html"
+            >Open the Postmodernist storefront</a
+          >
+        </p>
+        <p>
+          Both versions reuse product information, price, sizes, imagery and
+          checkout functionality.
+        </p>
+      </section>
+      <section>
+        <h2>3. Shared implementation</h2>
+        <p>
+          <code>public/shop.js</code> provides shared shopping bag, validation,
+          checkout and order history functionality.
+          <code>public/explorations/preview-base.css</code> provides shared
+          styling, with individual stylesheets preserving each visual identity.
+        </p>
+        <h3>Technical decision: localStorage</h3>
+        <p>
+          The earlier SQLite plan was revised for static GitHub Pages.
+          localStorage supports completed demo orders after reload without a
+          backend. SQLite was not implemented. Orders are specific to the
+          browser and origin; clearing site data removes them. The bag resets on
+          reload. No real purchases or payments are processed.
+        </p>
+      </section>
+      <section>
+        <h2>4. Repository and local setup</h2>
+        <p>
+          <a href="https://github.com/VJS6-NJIT/IS117-Brand-Studio"
+            >COMMON THREAD GitHub repository</a
+          >
+        </p>
+        <p>
+          <a href="https://github.com/VJS6-NJIT/IS117-Brand-Studio/issues/7"
+            >GitHub Issue #7 — Build A/B implementation</a
+          >
+        </p>
+        <pre><code>git clone https://github.com/VJS6-NJIT/IS117-Brand-Studio.git
+cd IS117-Brand-Studio
+npm ci
+npm run dev</code></pre>
+        <p>
+          Open <code>http://127.0.0.1:5173</code>. Run
+          <code>npm run check</code> for automated verification.
+        </p>
+      </section>
+      <section>
+        <h2>5. Manual verification</h2>
+        <p>Developer-reported local results, December 7, 2026.</p>
+        <div class="record-table">
+          <table>
+            <caption>
+              Manual storefront verification results
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Check</th>
+                <th scope="col">Modernist</th>
+                <th scope="col">Postmodernist</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Size selection</th>
+                <td>Pass</td>
+                <td>Pass</td>
+              </tr>
+              <tr>
+                <th scope="row">Quantity selection</th>
+                <td>Pass</td>
+                <td>Pass</td>
+              </tr>
+              <tr>
+                <th scope="row">Total calculation</th>
+                <td>Pass</td>
+                <td>Pass</td>
+              </tr>
+              <tr>
+                <th scope="row">Missing size rejected</th>
+                <td>Pass</td>
+                <td>Pass</td>
+              </tr>
+              <tr>
+                <th scope="row">Zero quantity rejected</th>
+                <td>Pass</td>
+                <td>Pass</td>
+              </tr>
+              <tr>
+                <th scope="row">Quantity above 10 rejected</th>
+                <td>Pass</td>
+                <td>Pass</td>
+              </tr>
+              <tr>
+                <th scope="row">Decimal quantity rejected</th>
+                <td>Pass</td>
+                <td>Pass</td>
+              </tr>
+              <tr>
+                <th scope="row">Empty customer name rejected</th>
+                <td>Pass</td>
+                <td>Pass</td>
+              </tr>
+              <tr>
+                <th scope="row">Simulated checkout</th>
+                <td>Pass</td>
+                <td>Pass</td>
+              </tr>
+              <tr>
+                <th scope="row">Order history after reload</th>
+                <td>Pass</td>
+                <td>Pass</td>
+              </tr>
+              <tr>
+                <th scope="row">Shared order history</th>
+                <td>Pass</td>
+                <td>Pass</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Recorded demo orders</h3>
+        <h4>Modernist order</h4>
+        <p class="order-reference">
+          CT-16D2513A-D925-44D5-B454-36D660D4679E — M × 2 — $56.00
+        </p>
+        <h4>Postmodernist order</h4>
+        <p class="order-reference">
+          CT-6724BBAA-48E3-432C-ADEC-88B03C99AAFC — L × 3 — $84.00
+        </p>
+        <p>
+          Both orders persisted after reload and appeared in shared browser
+          order history.
+        </p>
+      </section>
+      <section>
+        <h2>6. Automated verification</h2>
+        <div class="record-table">
+          <table>
+            <caption>
+              Local automated verification results
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Verification</th>
+                <th scope="col">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Prettier</th>
+                <td>Passed</td>
+              </tr>
+              <tr>
+                <th scope="row">ESLint</th>
+                <td>Passed</td>
+              </tr>
+              <tr>
+                <th scope="row">HTML validation</th>
+                <td>Passed</td>
+              </tr>
+              <tr>
+                <th scope="row">Stylelint</th>
+                <td>Passed</td>
+              </tr>
+              <tr>
+                <th scope="row">Server tests</th>
+                <td>7 of 7 passed</td>
+              </tr>
+              <tr>
+                <th scope="row">Original browser tests</th>
+                <td>28 of 28 passed</td>
+              </tr>
+              <tr>
+                <th scope="row">Build A/B checkout tests</th>
+                <td>9 of 9 passed</td>
+              </tr>
+              <tr>
+                <th scope="row">Documentation page tests</th>
+                <td>3 of 3 passed</td>
+              </tr>
+              <tr>
+                <th scope="row">Total browser tests</th>
+                <td>40 of 40 passed</td>
+              </tr>
+              <tr>
+                <th scope="row">Total automated tests</th>
+                <td>47 of 47 passed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The documentation tests cover page integrity, automated accessibility,
+          narrow-screen layout and navigation to both storefronts. Existing
+          keyboard and checkout tests also passed.
+        </p>
+      </section>
+      <section>
+        <h2>7. Preferred launch version</h2>
+        <h3>Modernist</h3>
+        <p>
+          I chose the Modernist version because its clean and inclusive design
+          appeals to a broader audience and makes shopping straightforward. Its
+          organized layout and clear controls reflect COMMON THREAD's focus on
+          everyday comfort, simplicity and belonging.
+        </p>
+        <p>
+          This is my preferred launch version, pending independent classmate
+          feedback.
+        </p>
+      </section>
+      <section>
+        <h2>8. Independent peer review</h2>
+        <p><strong>Status: Pending.</strong></p>
+        <p>
+          A classmate will be asked to test both storefronts without coaching,
+          complete a simulated order, reload and locate the saved order, and
+          describe hesitation or confusion. Record feedback and
+          fix/investigate/later/decline decisions with reasons in GitHub. Link
+          changes and verification and request reviewer retry before closing
+          resolved feedback. If waiting, record the actual request and contact
+          Professor Williams. No independent feedback or request is claimed yet.
+        </p>
+      </section>
+      <section>
+        <h2>9. Publication verification</h2>
+        <p><strong>Status: Pending.</strong></p>
+        <p>
+          Local verification is complete. GitHub Pages publication and live
+          checks remain pending.
+        </p>
+      </section>
+      <section>
+        <h2>10. What I learned</h2>
+        <p>
+          Building two versions with shared functionality helped me understand
+          how visual design can change the shopping experience without separate
+          application logic. I learned how localStorage provides browser
+          persistence and how automated tests need to evolve when new features
+          change keyboard navigation.
+        </p>
+      </section>
+      <footer>
+        <p>COMMON THREAD — IS117-005 — Vincent Steiner</p>
+        <p><a href="index.html">Return to storefront</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

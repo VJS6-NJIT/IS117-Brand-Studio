@@ -50,6 +50,8 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await page.keyboard.press("ArrowRight");
   await expect(page.locator('input[name="size"][value="M"]')).toBeChecked();
   await page.keyboard.press("Tab");
+  await expect(page.locator("#shirt-quantity")).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(
     page.getByRole("button", { name: "Add to demo bag", exact: true }),
   ).toBeFocused();
@@ -224,6 +226,7 @@ test("storefront keyboard navigation shows focus and reaches the size selector",
   for (let tab = 0; tab < 6; tab += 1) {
     await page.keyboard.press("Tab");
   }
+  await page.keyboard.press("Tab");
   await expect(page.locator(".brand-cta")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#size-selector$/);
@@ -234,6 +237,7 @@ for (const route of [
   "/",
   "/styleguide.html",
   "/studio.html",
+  "/build-ab.html",
   "/explorations/modernist.html",
   "/explorations/postmodernist.html",
 ]) {
@@ -471,6 +475,8 @@ for (const route of [
     await page.keyboard.press("ArrowRight");
     await expect(page.locator('input[name="size"][value="M"]')).toBeChecked();
     await page.keyboard.press("Tab");
+    await expect(page.locator("#shirt-quantity")).toBeFocused();
+    await page.keyboard.press("Tab");
     await expect(
       page.getByRole("button", { name: "Add to demo bag" }),
     ).toBeFocused();
@@ -478,3 +484,128 @@ for (const route of [
     await expect(page.locator("#bag-count")).toHaveText("1");
   });
 }
+
+for (const version of ["modernist", "postmodernist"]) {
+  const path = `/explorations/${version}.html`;
+
+  test(`Build A/B: quantity and total calculation — ${version}`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+
+    await page.locator('input[name="size"][value="M"]').check();
+    await page.locator("#shirt-quantity").fill("2");
+    await page.getByRole("button", { name: "Add to demo bag" }).click();
+
+    await expect(page.locator("#bag-count")).toHaveText("2");
+    await expect(page.locator("#bag-total")).toHaveText("Demo total: $56.00");
+  });
+
+  test(`Build A/B: invalid quantities are rejected — ${version}`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+
+    await page.locator('input[name="size"][value="M"]').check();
+
+    for (const quantity of ["0", "11", "1.5", ""]) {
+      await page.locator("#shirt-quantity").fill(quantity);
+      await page.getByRole("button", { name: "Add to demo bag" }).click();
+
+      await expect(page.locator("#bag-count")).toHaveText("0");
+      await expect(page.locator("#bag-total")).toHaveText("Demo total: $0.00");
+    }
+  });
+
+  test(`Build A/B: empty customer name is rejected — ${version}`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+
+    await page.locator('input[name="size"][value="L"]').check();
+    await page.getByRole("button", { name: "Add to demo bag" }).click();
+    await page.locator("#place-demo-order").click();
+
+    await expect(page.locator("#checkout-error")).toBeVisible();
+    await expect(page.locator("#bag-count")).toHaveText("1");
+    await expect(page.locator("#order-history")).toHaveText(
+      "No demo orders yet.",
+    );
+  });
+
+  test(`Build A/B: checkout persists after reload — ${version}`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+
+    await page.locator('input[name="size"][value="L"]').check();
+    await page.locator("#shirt-quantity").fill("3");
+    await page.getByRole("button", { name: "Add to demo bag" }).click();
+
+    await page.locator("#demo-name").fill("Demo Customer");
+    await page.locator("#place-demo-order").click();
+
+    await expect(page.locator("#order-confirmation")).toContainText("$84.00");
+    await expect(page.locator("#bag-count")).toHaveText("0");
+
+    const order = page.locator("#order-history li").first();
+
+    await expect(order).toContainText("CT-");
+    await expect(order).toContainText("$84.00");
+
+    const savedOrder = await order.innerText();
+
+    await page.reload();
+
+    await expect(page.locator("#order-history li").first()).toHaveText(
+      savedOrder,
+    );
+
+    await expect(page.locator("#bag-total")).toHaveText("Demo total: $0.00");
+  });
+}
+
+test("Build A/B: both storefronts share order history", async ({ page }) => {
+  await page.goto("/explorations/modernist.html");
+
+  await page.locator('input[name="size"][value="M"]').check();
+  await page.locator("#shirt-quantity").fill("2");
+  await page.getByRole("button", { name: "Add to demo bag" }).click();
+
+  await page.locator("#demo-name").fill("Demo Customer");
+  await page.locator("#place-demo-order").click();
+
+  const order = page.locator("#order-history li").first();
+
+  await expect(order).toContainText("$56.00");
+
+  const savedOrder = await order.innerText();
+
+  await page.goto("/explorations/postmodernist.html");
+
+  await expect(page.locator("#order-history li").first()).toHaveText(
+    savedOrder,
+  );
+});
+test("Build A/B: project record links to both storefronts", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  await page.getByRole("link", { name: "Build A/B", exact: true }).click();
+  await expect(page).toHaveURL(/\/build-ab\.html$/);
+
+  await page
+    .getByRole("link", { name: "Open the Modernist storefront" })
+    .click();
+
+  await expect(page).toHaveURL(/\/explorations\/modernist\.html$/);
+
+  await page.goBack();
+
+  await page
+    .getByRole("link", { name: "Open the Postmodernist storefront" })
+    .click();
+
+  await expect(page).toHaveURL(/\/explorations\/postmodernist\.html$/);
+});
