@@ -1,0 +1,34 @@
+name: Format Improve documentation (one-time)
+
+on:
+  push:
+    branches: [improve-checkpoint-2026]
+    paths:
+      - ".github/workflows/format-improve-once.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: improve-checkpoint-2026
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Format updated documentation
+        run: npx prettier --write public/build-ab.html
+      - name: Commit formatted file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/build-ab.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Format AI testing documentation (#7)"
+            git push origin HEAD:improve-checkpoint-2026
+          fi
