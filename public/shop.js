@@ -135,6 +135,18 @@
       });
   };
 
+  const adjustBag = (size, change) => {
+    if (change < 0) {
+      const index = bag.indexOf(size);
+      if (index !== -1) bag.splice(index, 1);
+    } else if (change > 0) {
+      bag.push(size);
+    }
+
+    renderBag();
+    bagStatus.textContent = `Updated size ${size}. Your demo bag now contains ${totalQuantity()} item${totalQuantity() === 1 ? "" : "s"}.`;
+  };
+
   const renderBag = () => {
     const count = totalQuantity();
 
@@ -146,13 +158,34 @@
 
     sizes.forEach((size) => {
       const quantity = bag.filter((item) => item === size).length;
-
       if (!quantity) return;
 
       const item = document.createElement("li");
+      item.className = "bag-item";
 
-      item.textContent = `White T-shirt · Size ${size} · Quantity ${quantity} · ${money(quantity * unitPrice)}`;
+      const summary = document.createElement("span");
+      summary.textContent = `White T-shirt · Size ${size} · Quantity ${quantity} · ${money(quantity * unitPrice)}`;
+      item.append(summary);
 
+      const controls = document.createElement("span");
+      controls.className = "bag-item-controls";
+
+      const decrease = document.createElement("button");
+      decrease.type = "button";
+      decrease.className = "bag-adjust";
+      decrease.setAttribute("aria-label", `Remove one size ${size} shirt`);
+      decrease.textContent = "−";
+      decrease.addEventListener("click", () => adjustBag(size, -1));
+
+      const increase = document.createElement("button");
+      increase.type = "button";
+      increase.className = "bag-adjust";
+      increase.setAttribute("aria-label", `Add one size ${size} shirt`);
+      increase.textContent = "+";
+      increase.addEventListener("click", () => adjustBag(size, 1));
+
+      controls.append(decrease, increase);
+      item.append(controls);
       bagItems.append(item);
     });
 
