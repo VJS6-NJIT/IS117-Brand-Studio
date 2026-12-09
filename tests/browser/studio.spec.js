@@ -582,14 +582,19 @@ for (const version of ["modernist", "postmodernist"]) {
     await page.locator("#demo-name").fill("Demo Customer");
     await page.locator("#place-demo-order").click();
 
-    const savedOrder = await page.locator("#order-history li").first().innerText();
+    const savedOrder = await page
+      .locator("#order-history li")
+      .first()
+      .innerText();
     expect(savedOrder).toContain("$56.00");
 
     await page.reload();
     await historyLink.click();
     await expect(page).toHaveURL(/#order-history-title$/);
     await expect(page.locator("#order-history-title")).toBeInViewport();
-    await expect(page.locator("#order-history li").first()).toHaveText(savedOrder);
+    await expect(page.locator("#order-history li").first()).toHaveText(
+      savedOrder,
+    );
   });
 }
 
