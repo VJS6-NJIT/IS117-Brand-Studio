@@ -362,6 +362,31 @@ input:focus-visible {
   padding-left: 1.25rem;
 }
 
+.bag-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.bag-item-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bag-adjust {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--charcoal);
+  background: transparent;
+  color: var(--charcoal);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .text-button {
   min-height: 2.75rem;
   padding: 0.55rem 0.85rem;

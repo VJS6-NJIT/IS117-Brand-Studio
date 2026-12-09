@@ -62,7 +62,8 @@
           <a href="index.html">Storefront</a> |
           <a href="research.html">Research</a> |
           <a href="styleguide.html">Style Guide</a> |
-          <a href="studio.html">Design Studio</a>
+          <a href="studio.html">Design Studio</a> |
+          <a href="#improve">Improve</a>
         </nav>
       </header>
       <section>
@@ -298,21 +299,23 @@ npm run dev</code></pre>
           everyday comfort, simplicity and belonging.
         </p>
         <p>
-          This is my preferred launch version, pending independent classmate
-          feedback.
+          This is my preferred launch version based on the inclusive layout and
+          the recorded AI-assisted review. Independent classmate testing was not
+          conducted.
         </p>
       </section>
       <section>
-        <h2>8. Independent peer review</h2>
-        <p><strong>Status: Pending.</strong></p>
+        <h2>8. Review method and limitations</h2>
         <p>
-          A classmate will be asked to test both storefronts without coaching,
-          complete a simulated order, reload and locate the saved order, and
-          describe hesitation or confusion. Record feedback and
-          fix/investigate/later/decline decisions with reasons in GitHub. Link
-          changes and verification and request reviewer retry before closing
-          resolved feedback. If waiting, record the actual request and contact
-          Professor Williams. No independent feedback or request is claimed yet.
+          <strong>Review type:</strong> AI-assisted code review and automated
+          testing. AI assistance helped identify unclear reload instructions
+          that were improved on both storefronts. GitHub Actions and Playwright
+          provided automated verification.
+        </p>
+        <p>
+          No independent classmate test or classmate retry was conducted.
+          AI-assisted findings are not presented as real peer feedback. See the
+          Improve section and linked GitHub Issue #7 for details.
         </p>
       </section>
       <section>
@@ -342,6 +345,98 @@ npm run dev</code></pre>
           application logic. I learned how localStorage provides browser
           persistence and how automated tests need to evolve when new features
           change keyboard navigation.
+        </p>
+      </section>
+      <section id="improve">
+        <h2>11. Improve — December 8, 2026</h2>
+        <p>
+          <strong>Launch choice:</strong> Modernist. The cleaner layout supports
+          a straightforward shopping experience for COMMON THREAD's broad
+          audience. Postmodernist remains available for comparison.
+        </p>
+        <p>
+          <strong>Implementation improvement:</strong> A code review found the
+          bag reload explanation repeated on both storefronts. I corrected the
+          wording to say clearly that an unfinished demo bag resets after
+          reloading while completed demo orders remain in this browser. This is
+          a developer-identified clarity improvement, not a change attributed to
+          a classmate.
+        </p>
+        <p>
+          <strong>Related GitHub feedback:</strong>
+          <a href="https://github.com/VJS6-NJIT/IS117-Brand-Studio/issues/7"
+            >Issue #7</a
+          >. The wording fix was chosen because knowing what persists prevents
+          confusion when a reader returns after refreshing. No independent
+          classmate observations were collected for this change.
+        </p>
+        <h3>Direct navigation to saved orders</h3>
+        <p>
+          AI-assisted review suggested adding an Order History link to the
+          navigation of both storefront versions. Previously, visitors needed to
+          scroll past the shopping bag and checkout form. The new link jumps
+          directly to the existing order history without changing the stored
+          reference, sizes, quantities, or order totals.
+        </p>
+        <h3>Adjust quantities in the demo bag</h3>
+        <p>
+          Each size in the demo bag now has accessible increase and decrease
+          buttons. The quantity and total update immediately. Decreasing the
+          last shirt removes only that size; completed order history remains
+          unchanged. Both versions use the same checkout logic.
+        </p>
+        <h3>Access to the Improve record</h3>
+        <p>
+          The project record now has an Improve navigation link so reviewers can
+          jump to the evidence and design decisions without scrolling through
+          the entire Build A/B report.
+        </p>
+        <h3>AI-assisted review and automated testing</h3>
+        <p>
+          <strong>Method:</strong> AI-assisted code review identified duplicated
+          reload instructions on both storefronts. The wording was corrected to
+          distinguish a temporary demo bag from saved completed orders. This is
+          not feedback from an independent classmate.
+        </p>
+        <p>
+          <strong>Verification:</strong> GitHub Actions successfully ran
+          <code>npm run check</code> on the Improve pull request after the
+          formatting fix. It includes formatting, lint, server tests, and
+          Playwright browser tests. Earlier manual Build A/B tests recorded
+          saved order references and totals after reload.
+        </p>
+        <p>
+          <strong>Peer testing:</strong> No independent classmate test or
+          same-reviewer retry was conducted. AI-assisted review and automated
+          testing are reported separately from peer feedback.
+        </p>
+        <h3>Verification checklist</h3>
+        <ul>
+          <li>
+            Re-run <code>npm run check</code> on the Improve branch and after
+            merge.
+          </li>
+          <li>Check both published storefront URLs and their links.</li>
+          <li>
+            At a phone-sized width, confirm no horizontal overflow and reachable
+            controls.
+          </li>
+          <li>
+            Place a test order (for example size M × 2, expected $56.00); reload
+            and compare the saved reference, size, quantity and total.
+          </li>
+          <li>
+            Check the same-browser order history from the other design version.
+          </li>
+          <li>
+            Compare results against the planned user stories before closing
+            review.
+          </li>
+        </ul>
+        <p>
+          Earlier Build A/B checks are recorded above. The Improve branch passed
+          its automated checks on December 9, 2026. Published-site verification
+          is still needed after merge.
         </p>
       </section>
       <footer>

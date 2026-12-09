@@ -565,6 +565,81 @@ for (const version of ["modernist", "postmodernist"]) {
   });
 }
 
+for (const version of ["modernist", "postmodernist"]) {
+  test(`Improve: direct Order History link works after reload — ${version}`, async ({
+    page,
+  }) => {
+    await page.goto(`/explorations/${version}.html`);
+    const historyLink = page.getByRole("link", {
+      name: "Order History",
+      exact: true,
+    });
+    await expect(historyLink).toHaveAttribute("href", "#order-history-title");
+
+    await page.locator('input[name="size"][value="M"]').check();
+    await page.locator("#shirt-quantity").fill("2");
+    await page.getByRole("button", { name: "Add to demo bag" }).click();
+    await page.locator("#demo-name").fill("Demo Customer");
+    await page.locator("#place-demo-order").click();
+
+    const savedOrder = await page
+      .locator("#order-history li")
+      .first()
+      .innerText();
+    expect(savedOrder).toContain("$56.00");
+
+    await page.reload();
+    await historyLink.click();
+    await expect(page).toHaveURL(/#order-history-title$/);
+    await expect(page.locator("#order-history-title")).toBeInViewport();
+    await expect(page.locator("#order-history li").first()).toHaveText(
+      savedOrder,
+    );
+  });
+}
+
+test("Improve: project record provides direct Improve navigation", async ({
+  page,
+}) => {
+  await page.goto("/build-ab.html");
+  await page.getByRole("link", { name: "Improve", exact: true }).click();
+  await expect(page).toHaveURL(/#improve$/);
+  await expect(page.locator("#improve")).toBeInViewport();
+});
+
+for (const version of ["modernist", "postmodernist"]) {
+  test(`Improve: adjust quantities and persist corrected total — ${version}`, async ({
+    page,
+  }) => {
+    await page.goto(`/explorations/${version}.html`);
+    await page.locator('input[name="size"][value="M"]').check();
+    await page.locator("#shirt-quantity").fill("3");
+    await page.getByRole("button", { name: "Add to demo bag" }).click();
+    await expect(page.locator("#bag-total")).toHaveText("Demo total: $84.00");
+
+    await page.getByRole("button", { name: "Remove one size M shirt" }).click();
+    await expect(page.locator("#bag-total")).toHaveText("Demo total: $56.00");
+    await expect(page.locator("#bag-items")).toContainText("Quantity 2");
+
+    await page.getByRole("button", { name: "Add one size M shirt" }).click();
+    await expect(page.locator("#bag-total")).toHaveText("Demo total: $84.00");
+
+    await page.getByRole("button", { name: "Remove one size M shirt" }).click();
+    await page.locator("#demo-name").fill("Demo Customer");
+    await page.locator("#place-demo-order").click();
+    await expect(page.locator("#order-history li").first()).toContainText(
+      "$56.00",
+    );
+    await page.reload();
+    await expect(page.locator("#order-history li").first()).toContainText(
+      "M × 2",
+    );
+    await expect(page.locator("#order-history li").first()).toContainText(
+      "$56.00",
+    );
+  });
+}
+
 test("Build A/B: both storefronts share order history", async ({ page }) => {
   await page.goto("/explorations/modernist.html");
 
