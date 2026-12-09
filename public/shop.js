@@ -68,7 +68,7 @@
       </button>
     </form>
     <p id="order-confirmation" role="status" aria-live="polite"></p>
-    <h3>Order history (this browser)</h3>
+    <h3 id="order-history-title" tabindex="-1">Order history (this browser)</h3>
     <p class="field-help">
       Completed demo orders stay in this browser after reload.
       Clearing site data removes them.
